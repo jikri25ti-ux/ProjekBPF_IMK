@@ -24,7 +24,7 @@ class ProdukSeeder extends Seeder
             ['Headphone Wireless',          'Audio',      350000,  14],
             ['Charger Fast Charging 33W',   'Aksesoris',  125000,  40],
             ['Kabel Data USB-C 1 m',        'Aksesoris',  45000,   60],
-            ['Stabilizer 1000 VA',          'Aksesoris',  295000,  0], // stok habis, buat uji tampilan
+            ['Stabilizer 1000 VA',          'Aksesoris',  295000,  0],
         ];
 
         foreach ($data as [$nama, $kategori, $harga, $stok]) {
