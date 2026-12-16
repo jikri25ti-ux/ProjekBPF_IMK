@@ -154,7 +154,7 @@
                     <div class="product-card">
                         <div class="thumb">
                             @if($product->gambar)
-                                <img src="{{ asset('storage/' . $product->gambar) }}" alt="{{ $product->nama_produk }}" loading="lazy">
+                                <img src="{{ asset($product->gambar) }}" alt="{{ $product->nama_produk }}" loading="lazy">
                             @else
                                 <div class="text-muted text-center p-3">
                                     <i class="fa fa-image fa-2x mb-1 d-block"></i>

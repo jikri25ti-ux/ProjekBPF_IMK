@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Produk;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Produk;
 
 class ProdukController extends Controller
 {
@@ -52,12 +52,15 @@ class ProdukController extends Controller
         ]);
 
         $data['nama_produk'] = $request->nama_produk;
-        $data['harga'] = $request->harga;
-        $data['stok'] = $request->stok;
-        $data['kategori'] = $request->kategori;
+        $data['harga']       = $request->harga;
+        $data['stok']        = $request->stok;
+        $data['kategori']    = $request->kategori;
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('produk', 'public');
+            $file = $request->file('gambar');
+            $nama = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/produk'), $nama);
+            $data['gambar'] = 'uploads/produk/' . $nama;
         }
 
         Produk::create($data);
@@ -111,15 +114,19 @@ class ProdukController extends Controller
         $produk = Produk::findOrFail($id);
 
         $produk->nama_produk = $request->nama_produk;
-        $produk->harga = $request->harga;
-        $produk->stok = $request->stok;
-        $produk->kategori = $request->kategori;
+        $produk->harga       = $request->harga;
+        $produk->stok        = $request->stok;
+        $produk->kategori    = $request->kategori;
 
         if ($request->hasFile('gambar')) {
-            if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
-                Storage::disk('public')->delete($produk->gambar);
+            // hapus gambar lama kalau ada
+            if ($produk->gambar && file_exists(public_path($produk->gambar))) {
+                unlink(public_path($produk->gambar));
             }
-            $produk->gambar = $request->file('gambar')->store('produk', 'public');
+            $file = $request->file('gambar');
+            $nama = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/produk'), $nama);
+            $produk->gambar = 'uploads/produk/' . $nama;
         }
 
         $produk->save();
@@ -134,10 +141,9 @@ class ProdukController extends Controller
     {
         $produk = Produk::findOrFail($id);
 
-        if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
-            Storage::disk('public')->delete($produk->gambar);
+        if ($produk->gambar && file_exists(public_path($produk->gambar))) {
+            unlink(public_path($produk->gambar));
         }
-
         $produk->delete();
         return redirect()->route('produk.index')->with('success', 'Data produk berhasil dihapus');
     }

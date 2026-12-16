@@ -38,7 +38,7 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>
                                     @if ($item->gambar)
-                                        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_produk }}" width="60" height="60" style="object-fit: cover; border-radius: 6px;">
+                                        <img src="{{ asset($item->gambar) }}" alt="{{ $item->nama_produk }}" width="60" height="60" style="object-fit: cover; border-radius: 6px;">
                                     @else
                                         <span class="badge bg-label-secondary">Tidak ada foto</span>
                                     @endif
